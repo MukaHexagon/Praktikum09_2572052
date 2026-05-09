@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changer - 2572052</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 2572052 - Keeffe Valent Eldrian */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    text-align: center;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.box-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+.box {
+    width: 250px;
+    height: 150px;
+    border: 2px solid #333;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.input-area {
+    margin-top: 10px;
+}
+
+input[type="text"] {
+    width: 100px;
+    font-size: 10px;
+}
+
+.config-panel {
+    background: white;
+    margin: 20px auto 100px auto;
+    padding: 20px;
+    width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+.select-group {
+    margin: 10px 0;
+}
+
+.row-select {
+    display: flex;
+    justify-content: space-around;
+}
+
+.btn-apply {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    background-color: #ffffff;
+    border-top: 1px solid #ccc;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Format Changer</h1>
+    </header>
+
+    <main class="content">
+        <div class="box-container">
+            <div id="kotak1" class="box">
+                <h3 id="teks1">Kotak 1</h3>
+                <div class="input-area">
+                    <input type="text" id="input1" placeholder="Ketik sesuatu...">
+                    <button onclick="gantiTeks(1)">Ganti</button>
+                </div>
+            </div>
+            <div id="kotak2" class="box">
+                <h3 id="teks2">Kotak 2</h3>
+                <div class="input-area">
+                    <input type="text" id="input2" placeholder="Ketik sesuatu...">
+                    <button onclick="gantiTeks(2)">Ganti</button>
+                </div>
+            </div>
+            <div id="kotak3" class="box">
+                <h3 id="teks3">Kotak 3</h3>
+                <div class="input-area">
+                    <input type="text" id="input3" placeholder="Ketik sesuatu...">
+                    <button onclick="gantiTeks(3)">Ganti</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="config-panel">
+            <h2>Konfigurasi Warna</h2>
+            
+            <div class="select-group">
+                <label>Warna Latar Kotak 1:</label>
+                <select id="bg-kotak1">
+                    <option value="white">Putih</option>
+                    <option value="red">Merah</option>
+                    <option value="blue">Biru</option>
+                    <option value="green">Hijau</option>
+                    <option value="yellow">Kuning</option>
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label>Warna Tulisan Kotak 2:</label>
+                <select id="txt-kotak2">
+                    <option value="black">Hitam</option>
+                    <option value="red">Merah</option>
+                    <option value="blue">Biru</option>
+                    <option value="green">Hijau</option>
+                    <option value="yellow">Kuning</option>
+                </select>
+            </div>
+
+            <div class="row-select">
+                <div class="select-group">
+                    <label>Latar Kotak 3:</label>
+                    <select id="bg-kotak3">
+                        <option value="white">Putih</option>
+                        <option value="red">Merah</option>
+                        <option value="blue">Biru</option>
+                        <option value="green">Hijau</option>
+                        <option value="yellow">Kuning</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label>Teks Kotak 3:</label>
+                    <select id="txt-kotak3">
+                        <option value="black">Hitam</option>
+                        <option value="red">Merah</option>
+                        <option value="blue">Biru</option>
+                        <option value="green">Hijau</option>
+                        <option value="yellow">Kuning</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-apply" onclick="terapkanWarna()">Terapkan Warna</button>
+            
+            <div id="notif-container" style="margin-top: 15px; min-height: 20px;">
+                <p id="notif" style="display: none; color: green; font-weight: bold;">Warna Berhasil Diperbarui!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 2572052 - Keeffe Valent Eldrian. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* 2572052 - Keeffe Valent Eldrian */
+
+function gantiTeks(nomor) {
+    const inputText = document.getElementById('input' + nomor).value;
+    const targetTeks = document.getElementById('teks' + nomor);
+
+    if (inputText === "") {
+        alert("Input tidak boleh kosong!");
+    } else {
+        targetTeks.innerText = inputText;
+    }
+}
+
+function terapkanWarna() {
+    const bg1 = document.getElementById('bg-kotak1').value;
+    const txt2 = document.getElementById('txt-kotak2').value;
+    const bg3 = document.getElementById('bg-kotak3').value;
+    const txt3 = document.getElementById('txt-kotak3').value;
+
+    document.getElementById('kotak1').style.backgroundColor = bg1;
+    document.getElementById('teks2').style.color = txt2;
+    document.getElementById('kotak3').style.backgroundColor = bg3;
+    document.getElementById('teks3').style.color = txt3;
+
+    const notif = document.getElementById('notif');
+    notif.style.display = "block";
+    
+    setTimeout(function() {
+        notif.style.display = "none";
+    }, 3000);
+}
+    </script>
+</body>
+</html>
